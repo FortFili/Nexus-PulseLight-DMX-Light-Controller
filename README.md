@@ -1,11 +1,5 @@
 # ⚡ NEXUS Pulse
 
-![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge&logo=windows)
-![ESP32](https://img.shields.io/badge/ESP32-E7352C?style=for-the-badge&logo=espressif)
-![ESP8266](https://img.shields.io/badge/ESP8266-555555?style=for-the-badge)
-![DMX](https://img.shields.io/badge/DMX512-8A2BE2?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-In_Development-orange?style=for-the-badge)
-
 > **Music. Lights. One Control System.**
 
 NEXUS Pulse è una piattaforma avanzata di controllo e automazione luminosa progettata per sincronizzare luminarie, dispositivi Wi-Fi e apparecchiature DMX con la musica in tempo reale.
