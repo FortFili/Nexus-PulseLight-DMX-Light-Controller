@@ -1,0 +1,17 @@
+PulseLight+NEXUS 2.3.1 RC1 — verifica locale del pacchetto
+PASS 45 controlli statici nuovi
+PASS 1024 combinazioni simulate isolamento canali
+PASS 67 controlli NEXUS 2.3.0
+PASS 78 controlli NEXUS 2.2.8
+PASS 26 controlli NEXUS 2.2.7+
+PASS test_nexus_device_settings.py
+PASS test_nexus_firmware_wifi_list.py
+PASS test_nexus_wifi_visibility.py
+PASS test_wpf_nexus_editor_pairing.py
+PASS test_wpf_session_parent.py
+PASS test_stage_math.py (12012+120120 campioni)
+PASS test_sequence_math.py (24 controlli)
+TIMEOUT test_revision_r1.py (non computare come successo)
+Da eseguire su Windows tramite AVVIA-INSTALLAZIONE.cmd: dotnet build e NexusIntegrationTests con 600 frame sintetici, smoke test WPF, test completo del sistema.
+Non verificati: reale acquisizione WASAPI, output hardware, schede ESP con relè.
+Nessun firmware modificato. CH7 fumo e CH8 extra isolati nel software della regia.

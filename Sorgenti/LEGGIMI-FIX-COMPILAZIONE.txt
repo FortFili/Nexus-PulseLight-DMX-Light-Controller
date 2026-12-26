@@ -1,0 +1,19 @@
+PULSE / NEXUS Studio 2.1.0 RC1 - Correzione degli errori WPF di compilazione (12 dicembre 2026)
+
+Base: PulseLight_NEXUS_2.1.0_RC1_Studio_Unificato_Windows11.zip.
+
+Correzioni applicate a tre sorgenti:
+- PulseLight/NexusSettingsDesk.cs: CS0819 (due dichiarazioni var multiple separate).
+- PulseLight/StageController.cs: CS0136 (rinominata variabile interna).
+- PulseLight/SystemSettingsDesk.cs: CS0165 (dizionari pages/buttons inizializzati prima di essere catturati dai callback) e migliorata assegnazione contenuto sezione.
+
+Script COMPILA-E-INSTALLA-UNIFICATO.ps1: compila prima la GUI e poi esegue i test, per diagnosticare piu rapidamente altri eventuali errori C#.
+
+Non cambiano: core musicale PulseLight, protocollo NEXUS, assegnazioni GPIO, firmware, motore DMX, abbinamento.json, fumo CH7, extra CH8.
+
+COME USARE
+1. Estrai questo ZIP in una NUOVA cartella (non mischiarlo con l'anteprima).
+2. Apri PowerShell e avvia COMPILA-E-INSTALLA-UNIFICATO.ps1 dalla cartella estratta.
+3. Se dotnet build non raggiunge SUCCESS, annota il testo degli errori: non installare la build.
+
+Stato delle verifiche: modificate le dichiarazioni C# e controllata la struttura degli archivi. Non e stato possibile compilare WPF su Windows in questo ambiente; la compilazione finale e il collaudo con DMX/ESP32 sono ancora necessari.

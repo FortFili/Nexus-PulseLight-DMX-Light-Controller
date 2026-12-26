@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationIcon>Assets/PulseLight.ico</ApplicationIcon>
+    <AssemblyName>PulseLight</AssemblyName>
+    <Version>2.4.4</Version>
+    <AssemblyVersion>2.4.4.0</AssemblyVersion>
+    <FileVersion>2.4.4.0</FileVersion>
+    <Product>PulseLight + NEXUS Studio</Product>
+    <Description>PulseLight + NEXUS unified lighting console</Description>
+    <Authors>ChristianMesiano</Authors>
+    <Company>ChristianMesiano</Company>
+    <Copyright>Copyright (c) 2026 ChristianMesiano</Copyright>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="../Analysis/analyze.py" Link="Analysis/analyze.py" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Resource Include="Assets/PulseLight.ico" />
+    <PackageReference Include="System.IO.Ports" Version="10.0.0" />
+    <PackageReference Include="NAudio" Version="2.2.1" />
+    <ProjectReference Include="../Core/Core.csproj" />
+  </ItemGroup>
+</Project>

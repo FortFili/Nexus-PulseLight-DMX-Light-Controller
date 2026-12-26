@@ -1,0 +1,34 @@
+PULSE / NEXUS Studio — correzione Wi-Fi ESP 2.2.2 RC1
+
+PERCHÉ NON APPAIONO LE RETI NEXUS
+Quando ESP-CUCINA e ESP-MOBILE sono collegati al router in modalità STA, non
+pubblicano gli SSID NEXUS-esp-cucina e NEXUS-esp-mobile. Questi SSID servono
+solo per la configurazione delle reti Wi-Fi e compaiono dopo la richiesta di
+modalità AP o dopo BOOT tenuto premuto circa 5 secondi.
+
+COME USARE LA NUOVA PAGINA
+1. Aprire Impostazioni > NEXUS > Rete / abbinamento e collegare le schede
+   con il file abbinamento.json originale e gli IP LAN corretti.
+2. In NEXUS > Configura Wi-Fi, osservare lo stato LAN dei due ESP. ONLINE
+   conferma una connessione NXL2 autenticata, non la presenza di un SSID AP.
+3. Per aggiungere una rete, fermare la regia; scegliere l'ESP e premere
+   "Apri configurazione Wi-Fi su ESP collegato". L'operazione disarma e
+   riavvia l'ESP, perciò interrompe temporaneamente la connessione locale.
+4. Aprire Wi-Fi Windows, collegarsi alla rete NEXUS-esp-... dell'ESP selezionato
+   usando la password AP dal proprio abbinamento.json.
+5. Premere "Scansiona reti dal NEXUS AP". La scansione iniziale può richiedere
+   alcuni secondi. Se la rete è nascosta, digitare manualmente l'SSID.
+6. Inserire la password della rete di destinazione a 2,4 GHz e salvare.
+7. Riportare Windows sulla rete abituale e verificare il collegamento LAN.
+
+La rete AP non resta attiva mentre l'ESP opera normalmente. Il firmware
+conserva fino a 10 reti ma NON espone elenco dei profili già salvati e
+relative password: l'interfaccia non le inventa.
+
+Se avvii la modalità AP e non completi la configurazione, la scheda può
+rimanere in modalità setup fino a quando aggiungi/aggiorni una rete dall'AP.
+Le chiavi e la flash non vengono cancellate.
+
+Aggiornamento solo applicativo: nessun firmware ESP modificato. La modifica
+non è stata compilata o collaudata su Windows/hardware in questo ambiente:
+lo script incluso compila WPF ed esegue smoke test prima di installare.

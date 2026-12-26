@@ -1,0 +1,17 @@
+PulseLight NEXUS 2.3.5 RC1
+Base: 2.3.4 RC1 FIX stabilita ESP NXL2
+
+Passati nel container:
+- Analysis/test_nexus_digital_styles_235.py: 17 controlli statici
+- Analysis/test_nexus_234.py: 33 controlli statici
+- Analysis/test_nexus_digital_231.py: 46 controlli e 1024 maschere simulate
+- Analysis/test_music_source_232.py: 29 controlli, 128 stati
+- Analysis/test_nexus_233.py: 21 controlli, 64 stati, 256 maschere
+- Analysis/test_nexus_227.py: 26 controlli
+- Analysis/test_nexus_228.py: 78 controlli
+- Analysis/test_nexus_operator_230.py: 67 controlli
+- Analysis/test_nexus_link_235.py: 14 controlli
+- firmware safety, wifi, integration_fuzz_228: PASS; 200 scenari, 54729 transizioni ON, CH7/CH8 isolati.
+
+Non disponibili: dotnet SDK 10 Windows, WPF, test C# eseguibili, misure apparecchiature.
+Non dichiarare la build Windows riuscita finche non supera AVVIA-INSTALLAZIONE.cmd sul PC.

@@ -1,0 +1,39 @@
+PULSE / NEXUS 2.2.1 RC1 - Correzione interfaccia Wi-Fi ESP (LAN/AP)
+Base: PulseLight_NEXUS_2.2.1_RC1_FIX_CLAMP_UTF8_Windows11.zip
+
+Difetto segnalato: le reti NEXUS non appaiono anche quando gli ESP sono collegati.
+Causa nel firmware originale: modalità Wi-Fi client (WIFI_STA) quando connesso
+al router, AP NEXUS-esp-... creato soltanto durante il provisioning.
+Non è corretto aspettarsi che la rete AP resti sempre visibile.
+
+Modifiche:
+- NexusDeviceSettingsDesk.cs: diagnostica LAN dei due ESP autenticati; aggiornamento
+  ogni secondo soltanto quando la pagina è visibile; istruzioni sui due stati.
+- Pulsante per attivare la modalità AP dall'ESP ONLINE: prima fermare la regia,
+  conferma operatore, disarmo con ACK e verifica di stato, quindi richiesta
+  autenticata di configurazione. Il firmware riavvia l'ESP.
+- Scansione delle reti esterne SOLO dopo il collegamento Windows all'AP
+  selezionato, con messaggi di errore più accurati.
+- NexusDeviceService.cs: fino a 8 letture del risultato della scansione iniziale
+  asincrona, evitando di confondere "scansione in corso" con "zero reti".
+- QA/verify_unified21.py: corretta una vecchia asserzione sul nome della pagina
+  DMX, aggiornato da "PulseLight / DMX" a "DMX · Patch" nella base corrente.
+- Analysis/test_nexus_wifi_visibility.py: regressione del flusso LAN/AP,
+  dei comandi protetti e della separazione tra rete salvata e rete visibile.
+
+Controlli eseguiti su Linux:
+- test_nexus_wifi_visibility.py: PASS
+- test_nexus_device_settings.py: PASS
+- test_stage_math.py: PASS (12012 + 120120 campioni, 9 assert integrazione)
+- QA/verify_unified21.py: 296 controlli PASS
+- Firmware comparato ai byte originali: invariato
+- Nessun abbinamento.json o chiave privata aggiunti
+
+LIMITI: compilazione e smoke test WPF Windows 11 da eseguire sul PC; nessun
+collaudo reale del firmware o della rete. Lo script originale interrompe
+l'installazione in caso di errori di compilazione/test; nessun bypass.
+
+IMPORTANTISSIMO: entrare in modalità AP disconnette l'ESP dalla LAN e spegne
+le uscite; se la configurazione viene interrotta, la scheda può restare in
+setup finché non viene fornita una rete tramite AP. Non viene cancellata la
+flash o il database dei profili Wi-Fi.

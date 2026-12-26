@@ -1,0 +1,26 @@
+PulseLight + NEXUS 2.3.4 RC1 | Rapporto locale di preparazione
+
+SUPERATI QUI:
+- Analysis/test_nexus_234.py: 31 controlli statici nuovi
+- Analysis/test_nexus_228.py: 78 contratti statici
+- Analysis/test_nexus_operator_230.py: 67 contratti statici
+- Analysis/test_nexus_233.py: contratti e scenari di ownership
+- Analysis/test_nexus_digital_231.py: controlli statici e maschere
+- Analysis/test_music_source_232.py: controllo sorgente audio
+- Analysis/test_nexus_device_settings.py: contratto parametri ESP
+- Analysis/test_nexus_firmware_wifi_list.py: protocollo Wi-Fi
+- Analysis/test_wpf_nexus_editor_pairing.py: controlli statici UI
+- Analysis/test_wpf_session_parent.py: controlli statici sessione
+- Analysis/test_sequence_math.py: 24 controlli sequenze
+- Firmware safety.cpp: PASS
+- Firmware wifi_profiles.cpp: PASS
+- Firmware integration_fuzz_228.cpp: 200 scenari simulati, 54729 ON, nessuna fuga su CH7/CH8
+- Hash SHA-256 del test NXL2 FIX2 invariato e verificato
+
+NON ESEGUITI / NON CERTIFICATI QUI:
+- Build C# .NET 10 e WPF
+- NexusIntegrationTests/Program.cs: nuovi test runtime 2.3.4 (inclusi nell'installer)
+- Test UI smoke e apertura/chiusura seconda finestra su Windows
+- Misure sincronismo con musica reale, jitter e latency end-to-end
+- Collaudo dei dispositivi DMX, laser, fumo e relè ESP
+- Revisione manuale esaustiva di tutte le linee del progetto

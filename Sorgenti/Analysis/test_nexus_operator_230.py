@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""NEXUS 2.3.0 source integration audit. Requires no .NET or connected devices.
+This verifies source contracts only, not compiled runtime or GPIO switching.
+"""
+from pathlib import Path
+import re, xml.etree.ElementTree as ET
+root=Path(__file__).resolve().parents[1]
+read=lambda file:(root/file).read_text(encoding='utf-8-sig')
+nav=read('PulseLight/WorkspaceNavigation.cs')
+operator=read('PulseLight/NexusOperatorDesk.cs')
+settings=read('PulseLight/NexusSettingsDesk.cs')
+regia=read('PulseLight/NexusIntegratedDesk.cs')
+link=read('PulseLight/NexusLink.cs')
+app=read('PulseLight/EffectConsole.cs')
+plan=read('Core/NexusCuePlan.cs')
+core=read('Core/ShortcutMap.cs')
+release=read('PulseLight/ReleaseInfo.cs')
+firmware=read('NEXUS-FIRMWARE/firmware/common/safety.hpp')
+checks=[]
+def check(title, value):
+    if not value: raise AssertionError('NEXUS 2.3: '+title)
+    checks.append(title)
+
+routes=['NexusOverview','NexusLights','NexusEffects','NexusKeys','NexusFog','NexusExtras']
+for route in routes:
+    check('sidebar '+route,'Nav("'+route+'"' in nav)
+    check('desk route '+route,('"'+route+'"=>nexusLive' in app) or (route=='NexusKeys' and '"NexusKeys"=>shortcutPage' in app))
+check('sidebar scroll preserved','ScrollViewer{Content=rail' in nav)
+check('old NEXUS legacy route redirected','if(name=="Nexus"){name="NexusOverview";}' in nav)
+check('NEXUS operator constructed','BuildNexusOperatorPages();' in app)
+check('UniformGrid WPF namespace imported','using System.Windows.Controls.Primitives;' in operator)
+check('hardware settings built before live','BuildNexusSettingsPage();BuildNexusOperatorPages();' in app)
+check('one music transport','NexusPlanFor' in regia and 'MusicPosition()' in regia and 'SetTimedScores' in regia)
+check('no alternate manual network worker', 'new NexusLink(' not in operator and 'new Thread(' not in operator)
+check('existing shared shortcut registry','ShortcutMap.Assign(show,key,null,' in operator)
+check('shortcut conflicts checked','show.Shortcuts.Any' in operator and 'show.Scenes.Any' in operator)
+check('shortcut save rollback','oldScenes' in operator and 'if(!SaveNow())' in operator)
+check('keys refresh in sidebar','if(name=="NexusKeys"){RefreshShortcuts();LoadShortcutEditor();}' in app)
+for i in range(1,7):
+    check('single kitchen channel '+str(i),f'"CUCINA · luce {i}"' in operator)
+for i in range(1,4):
+    check('cassone '+str(i),f'"CUCINA · cassone {i}"' in operator)
+check('kitchen commands masked','nexusManualKitchen^=(byte)(1<<channel)' in operator and 'nexusManualKitchen=63' in operator)
+check('kitchen OFF','nexusManualKitchen=0' in operator)
+check('mobile ON / OFF','nexusManualMobile=1' in operator and 'nexusManualMobile=0' in operator)
+check('physical arming enforced','NexusCanOperate' in operator and '!nexusLink.Status(role).Armed' in operator)
+check('manual over AUTO enabled','if(auto){reason=' not in operator and 'heldOverride' in regia)
+check('blackout conflict blocked','if(blackout){reason=' in operator)
+check('NEXUS effects grid tiles','Enum.GetValues<NexusPattern>()' in settings and 'AddTiles(' in settings)
+check('excluded automatic scene tokens','x is not NexusPattern.Automatic and not NexusPattern.SavedScene' in settings)
+check('legacy motif filter', 'StartsWith("Nexus",StringComparison.Ordinal)' in settings)
+check('live FX on sidebar, not config tab','nexusLiveEffectsPage=Scroll(' in settings and 'Page("Effetti live"' not in settings)
+check('fog live on sidebar','nexusLiveFogPage=Scroll(' in settings and 'fogLive.Children.Add(confirm)' in settings)
+check('extras live on sidebar','nexusLiveExtrasPage=Scroll(' in settings and 'extrasLive.Children.Add(extraA)' in settings)
+check('hardware settings unchanged', 'Page("Parametri schede",BuildNexusHardwarePage())' in settings)
+check('extra not in AUTO','bridge.SetExtras(!auto&&nexusExtraCucina,!auto&&nexusExtraMobile)' in regia)
+check('manual extra latch cleared','nexusExtraCucina=nexusExtraMobile=false' in regia)
+check('operator cannot write smoke mask', 'nexusManualKitchen^=(byte)(1<<channel)' in operator and 'channel<6' in operator)
+check('firmware CH7 isolation','if (i==6) continue' in firmware)
+check('operator no CH7 keyboard','CH7 (fumo) e CH8 (extra) non sono azioni da tastiera' in operator)
+check('saved pairing approval', 'FogApprovedPairingId' in regia and 'NexusPairingFingerprint' in regia)
+check('separate CH7 authorization','if(!nexusOperatorFogConsent)' in settings and 'StopFog()' in settings)
+check('single live effects engine','link.StartLiveEffect(r,fx,configured,allowed)' in settings)
+check('bounded independent live flash','StartLiveEffect(NexusNode.Cucina,NexusPattern.StroboRele,ms,0x3f,4.0)' in settings)
+check('flash expiry in worker', 'now>=bounded.End' in link and 'p.Live=null' in link)
+check('safe live rate', 'Math.Max(speedMs,EffectiveGap(p.Status))' in link)
+check('auto accent explicitly configured','RapidDropAccents' in regia and 'RapidDropIntervalMs' in regia and 'SaveRapid()' in settings)
+check('rapid musical lane independent of WPF','changed.WaitOne(12)' in link and 'RapidZone' in plan)
+check('short accent limited to drop','phrase.Section==MusicSection.Drop' in plan and 'phrase.Start+1.5' in plan)
+check('requested interval cannot exceed hold','Math.Min(hold,Math.Max(hardwareGap,Math.Clamp(nexusOptions.RapidDropIntervalMs,100,340)))' in regia)
+check('separate classic score fallback','Subdivide(anchor,phrase.End,minimumHold)' in plan)
+check('CH7/CH8 masks on scorer','mask&0x3F' in plan and '(byte)(mobile?1:0)' in plan)
+check('hardware safety not modified','OutputBank' in firmware)
+check('no independent player created in operator','FFmpeg' not in operator and 'MusicPlayer' not in operator)
+check('hardware UI remains settings-only','OpenSystemSettings("NEXUS · Schede")' in operator)
+project=ET.parse(root/'PulseLight/PulseLight.csproj').getroot()
+prop=lambda name:[x.text for x in project.findall('./PropertyGroup/'+name)]
+check('coherent release version',len(prop('Version'))==1 and prop('Version')[0] in release and prop('Version')[0]=='2.4.4')
+check('assembly + file version',prop('AssemblyVersion')==prop('FileVersion')==[prop('Version')[0].split('-')[0]+'.0'])
+print('PASS: NEXUS 2.3.0 operator integration source checks:',len(checks))
+print('NOT VERIFIED: .NET build, real Wi-Fi timing, electrical polarity, live smoke hardware')

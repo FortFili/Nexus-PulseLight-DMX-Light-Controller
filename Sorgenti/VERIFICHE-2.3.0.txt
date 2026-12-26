@@ -1,0 +1,41 @@
+$ python Analysis/test_nexus_227.py
+PASS: NEXUS 2.2.7+ integration source contract (26 checks)
+NOTICE: neither WPF build nor physical relay timings have been measured by this script
+EXIT=0
+
+$ python Analysis/test_nexus_228.py
+PASS: PulseLight NEXUS 2.2.8 integration contracts: 78 checks
+EXIT=0
+
+$ python Analysis/test_nexus_device_settings.py
+PASS: NEXUS service contract (source/firmware) and all device settings pages
+EXIT=0
+
+$ python Analysis/test_nexus_firmware_wifi_list.py
+PASS: authenticated read-only SSIDs, protocol guards, private passwords, no NVS erase
+EXIT=0
+
+$ python Analysis/test_nexus_wifi_visibility.py
+PASS: LAN vs AP status, safe setup flow, scan wait and firmware interface
+EXIT=0
+
+$ python Analysis/test_nexus_operator_230.py
+PASS: NEXUS 2.3.0 operator integration source checks: 66
+NOT VERIFIED: .NET build, real Wi-Fi timing, electrical polarity, live smoke hardware
+EXIT=0
+
+$ g++ safety.cpp && ./safety
+OK: output, relay/extra/mobile, bounded manual fog, automatic cooldown and rollover.
+EXIT=0
+
+$ g++ wifi_profiles.cpp && ./wifi_profiles
+OK: migration, update, capacity, active SSID and no password leakage.
+EXIT=0
+
+$ g++ integration_fuzz_228.cpp && ./integration_fuzz_228
+PASS 200 deterministic ESP protection scenarios, 54729 ON transitions, CH7/CH8 isolated
+EXIT=0
+
+PASS firmware file integrity: 46 source files identical to 2.2.9 RC1 baseline
+
+Non eseguiti: compilazione .NET WPF, test grafico Windows, Wi-Fi fisico, lampade e macchina del fumo.

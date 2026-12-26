@@ -1,0 +1,21 @@
+PulseLight + NEXUS 2.3.2 RC1 — AUDIT
+Confronto archivio 2.3.1 RC1 FIX CS1501: sorgenti firmware immutati.
+File modificati: 
+Analysis/test_nexus_digital_231.py
+Analysis/test_nexus_operator_230.py
+COMPILA-E-INSTALLA-UNIFICATO.ps1
+Core/LiveAudioFallback.cs
+Core/NexusCuePlan.cs
+NexusIntegrationTests/Program.cs
+PulseLight/DigitalAudioDesk.cs
+PulseLight/LivePlayback.cs
+PulseLight/MusicDesk.cs
+PulseLight/NexusIntegratedDesk.cs
+PulseLight/PlayerConnection.cs
+PulseLight/PulseLight.csproj
+PulseLight/ReleaseInfo.cs
+
+Nuovi file: Core/MusicSourcePolicy.cs, Analysis/test_music_source_232.py, LEGGIMI-PRIMA-2.3.2.md, VERIFICHE-2.3.2.txt
+
+Risultati confermati localmente: test Python source gate 29 PASS; scenari teorici 128; statici regia 46 PASS + 1024 maschere; operatori 67; versioni precedenti 26+78; impostazioni ESP e test Wi-Fi PASS; test layout e matematica PASS.
+Non eseguiti: build .NET/WPF e test C# su Windows, hardware. test_drop_scenarios.py timeout.

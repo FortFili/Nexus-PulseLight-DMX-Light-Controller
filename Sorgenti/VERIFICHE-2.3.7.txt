@@ -1,0 +1,37 @@
+PULSE / NEXUS 2.3.7 RC1 — AUDIT DI QUALITÀ
+Base: 2.3.6 RC1
+Data controllo: 14/12/2026
+
+MODIFICHE CONCRETE
+- Decodifica WASAPI PCM16/24/32 + float32, inclusi i formati extensible.
+- Analisi mono robusta alla controfase stereo e NaN.
+- Rilevamento stop imprevisto del dispositivo audio e retry distanziato.
+- Scadenza della stima BPM dopo un lungo break.
+- Console 2 segnala recupero dispositivo.
+- C# test eseguibili nuovi e contratti regressione adeguati.
+
+TEST ESEGUITI QUI
+- PASS 18 test/script di integrazione e regressione Python (incluso 2.3.7).
+  Alcuni test controllano solamente il codice e non il comportamento WPF.
+- PASS 200 scenari di protezione ESP su simulatore C++; 54.729 transizioni ON;
+  CH7/CH8 sempre isolati nel simulatore.
+- PASS test C++ delle protezioni del fumo e dei profili Wi-Fi.
+- PASS verifica SHA-256 NXL2: il valore atteso nello script coincide con il file.
+- PASS integrità archivio ZIP con testzip() e confronto file base.
+
+TEST NON ESEGUITI QUI
+- Build completa .NET 10 / WPF su Windows.
+- Nuovi test C# PCM e ritmi silenziosi (installatore li esegue su Windows).
+- WASAPI real-time su hardware PC e tutti i dispositivi di uscita.
+- Collaudo fisico del DMX e degli ESP, del laser e della macchina del fumo.
+- Regia su una playlist intera e bilanciamento estetico nel palco reale.
+
+RISCHI ANCORA APERTI
+- L'alimentazione del modulo relè ESP-CUCINA va corretta elettricamente, non via firmware.
+- Stroboscopia e laser fisici restano soggetti ai limiti del loro hardware.
+- Non sono stati verificati tutti i percorsi eseguibili né ogni singola riga del progetto.
+
+INSTALLAZIONE
+Estrai in una cartella NUOVA e usa AVVIA-INSTALLAZIONE.cmd.
+L'installazione mantiene i test obbligatori; non modifica firmware ESP32.
+Conserva una versione funzionante fino all'esito dei test di Windows e della prova reale.

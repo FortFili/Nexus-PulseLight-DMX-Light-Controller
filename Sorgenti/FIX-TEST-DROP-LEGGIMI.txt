@@ -1,0 +1,13 @@
+PulseLight + NEXUS 2.2.5 RC1 - correzione test di installazione
+
+Risolve: NEXUS REGRESSION: No drop event available for smoke regressions.
+
+Perche: nel test precedente la traccia artificiale non aveva il transiente
+di energia necessario per identificare un drop. Le etichette sezioni non
+forzano un evento drop nello score. Ora una mappa esterna sintetica
+con un drop noto a 8 secondi entra nel normale percorso di analisi.
+
+Nessun test rimosso; verifiche aggiunte sulla marcatura esatta.
+Nessuna modifica alla regia, al firmware ESP, o alla sicurezza CH7.
+
+Estrai in una cartella nuova e lancia AVVIA-INSTALLAZIONE.cmd.

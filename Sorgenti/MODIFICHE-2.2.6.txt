@@ -1,0 +1,22 @@
+Confronto con archivio 2.2.5 RC1 Fix Test Drop
+NEW: Analysis/test_nexus_226.py
+MOD: COMPILA-E-INSTALLA-UNIFICATO.ps1
+MOD: Core/NexusCuePlan.cs
+NEW: Core/NexusLiveEffects.cs
+NEW: LEGGIMI-2.2.6.md
+MOD: NexusIntegrationTests/Program.cs
+MOD: PulseLight/MusicDesk.cs
+MOD: PulseLight/NexusIntegratedDesk.cs
+MOD: PulseLight/NexusLink.cs
+MOD: PulseLight/NexusSettingsDesk.cs
+MOD: PulseLight/NexusStageDesk.cs
+MOD: PulseLight/NexusTrackDesk.cs
+MOD: PulseLight/PulseLight.csproj
+MOD: PulseLight/ReleaseInfo.cs
+MOD: PulseLight/ScoreStrip.cs
+MOD: README-LEGGIMI-PRIMA.md
+NEW: Tests/TEST-ESP-2.2.6.md
+
+Firmware ESP 2.2.5: INVARIATO. Firmware non flashato.
+
+.NET 10 e test hardware: da eseguire su Windows.

@@ -1,0 +1,8 @@
+FILE NUOVI/MODIFICATI RISPETTO A FIX-STAGE
+COMPILA-E-INSTALLA-UNIFICATO.ps1
+LEGGIMI-FIX-SMOKE.md
+PulseLight/Program.cs
+PulseLight/SystemSettingsDesk.cs
+PulseLight/UiSmoke.cs
+
+Motore regia, firmware ESP32, protocolli DMX/NEXUS invariati.
